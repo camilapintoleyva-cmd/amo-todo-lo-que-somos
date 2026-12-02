@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>(amo todo lo que somos)</title>
+  <style>
+    /* Cambia aquí el estilo general del álbum */
+    :root {
+      --fondo: #f4e9df;
+      --papel: #fff7eb;
+      --tinta: #36251f;
+      --acento: #873e55;
+      --letra: Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--tinta);
+      font: 1.125rem/1.6 var(--letra);
+    }
+
+    .portada {
+      min-height: 80vh;
+      display: grid;
+      place-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(2.8rem, 9vw, 6rem);
+      line-height: 1;
+      margin: 0;
+    }
+
+    .recuerdo {
+      width: min(46rem, calc(100% - 2rem));
+      margin: 0 auto 6rem;
+    }
+    .recuerdo > p { max-width: 38rem; }
+    .fecha { color: var(--acento); }
+
+    .collage {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      margin-top: 2rem;
+      background: var(--papel);
+      border-radius: .5rem;
+    }
+
+    .pieza {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--ancho);
+      z-index: var(--capa, 1);
+      transform: rotate(var(--giro, 0deg));
+    }
+    .foto {
+      display: block;
+      height: auto;
+      border: clamp(3px, 1vw, 10px) solid white;
+      box-shadow: 0 4px 12px #36251f30;
+    }
+    .frase {
+      margin: 0;
+      padding: clamp(.4rem, 2vw, 1rem);
+      background: #ffe6a8;
+      color: var(--tinta);
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      line-height: 1.25;
+      font-style: italic;
+    }
+
+    .aparece { animation: aparecer .7s ease-out both; }
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .aparece { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="portada">
+    <h1>(amo todo lo que somos)</h1>
+    <p>Una historia que me gusta volver a contar.</p>
+  </header>
+
+  <main>
+    <!-- Copia un bloque <section> entero para añadir otro recuerdo -->
+    <section class="recuerdo">
+      <p class="fecha">Escribe aquí la fecha</p>
+      <h2>Cómo empezó todo</h2>
+      <p>Cuenta aquí cómo se conocieron y qué recuerdas de ese día.</p>
+
+      <div class="collage">
+        <img class="pieza foto" src="foto-1.jpg" alt="Describe tu primera foto"
+             style="--x: 7%; --y: 12%; --ancho: 55%; --giro: -7deg; --capa: 1;">
+
+        <img class="pieza foto" src="foto-2.jpg" alt="Describe tu segunda foto"
+             style="--x: 48%; --y: 29%; --ancho: 43%; --giro: 8deg; --capa: 2;">
+
+        <p class="pieza frase"
+           style="--x: 27%; --y: 71%; --ancho: 61%; --giro: -4deg; --capa: 3;">
+          Si pudiera volver a ese día, volvería a elegirlo.
+        </p>
+      </div>
+    </section>
+
+    <section class="recuerdo">
+      <p class="fecha">Escribe aquí otra fecha</p>
+      <h2>Un día que siempre recuerdo</h2>
+      <p>Cuenta aquí otro momento y por qué significa tanto para ti.</p>
+
+      <div class="collage">
+        <img class="pieza foto" src="collage.png" alt="Describe tu collage de Canva"
+             style="--x: 12%; --y: 8%; --ancho: 73%; --giro: -3deg; --capa: 1;">
+
+        <p class="pieza frase"
+           style="--x: 45%; --y: 73%; --ancho: 47%; --giro: 5deg; --capa: 2;">
+          Hay días que todavía me hacen sonreír.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    if ('IntersectionObserver' in window) {
+      const observador = new IntersectionObserver((entradas) => {
+        for (const entrada of entradas) {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add('aparece');
+            observador.unobserve(entrada.target);
+          }
+        }
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.recuerdo').forEach((recuerdo) => {
+        observador.observe(recuerdo);
+      });
+    }
+  </script>
+</body>
+</html>
